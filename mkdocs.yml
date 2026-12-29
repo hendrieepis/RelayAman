@@ -1,0 +1,21 @@
+site_name: RelayAman
+site_url: https://hendrieepis.github.io/RelayAman/
+site_description: Library relay ESP32 yang mati sendiri kalau kelamaan menyala
+repo_url: https://github.com/hendrieepis/RelayAman
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - "Kenapa menarik": index.md
+  - "Mulai dari mana?": mulai.md
+  - "Cara memakai": pakai.md
+  - "Membuat library sendiri": membuat.md
+  - "Tantangan": tantangan.md
+  - "Kalau ada masalah": masalah.md
+  - "Versi dan rujukan": catatan.md
