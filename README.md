@@ -1,8 +1,57 @@
-# RelayAman
+# RelayAman: sudah dibetulkan, kok banjir lagi?
 
-Library kecil untuk menyalakan relay di ESP32, yang bisa **mati sendiri kalau kelamaan menyala**. Cocok untuk pompa, kipas, atau lampu.
+![Pompa menyala terus sampai banjir, lalu ada kotak library RelayAman](gambar/relay-aman.png)
 
-Ini kode untuk video episode 16 di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE). Bisa langsung dipakai, bisa juga jadi contoh untuk membuat library sendiri.
+Pompa tanaman lupa mati. Semalaman. Paginya, teras jadi kolam.
+
+Kodenya dibetulkan: pompa mati sendiri kalau kelamaan. Beres. Seminggu kemudian, **banjir lagi**.
+
+Lho, kan sudah dibetulkan? Sudah. Tapi yang ini pompa yang lain, dan kodenya hasil salinan yang lama.
+
+## Kenapa ini menarik?
+
+- **Dibetulkan di satu tempat.** Proyek lain tinggal menaikkan nomor versinya.
+- **Relay mati sendiri kalau kelamaan menyala.** Cocok untuk pompa, kipas, atau lampu.
+- **Memasangnya cukup menulis alamatnya** di `platformio.ini`.
+- **Sekalian contoh membuat library sendiri.** Isinya cuma satu file kode dan satu file keterangan.
+
+## Masalahnya: salinan kode tidak ikut dibetulkan
+
+Menyalin kode itu cepat. Tapi begitu disalin, dia hidup sendiri-sendiri. Yang satu dibetulkan, yang lain tetap salah. Dan biasanya kita sudah lupa, dulu disalin ke mana saja.
+
+## Cara yang biasa dipakai
+
+| Cara | Bagusnya | Kurangnya |
+|---|---|---|
+| Salin-tempel kodenya | paling cepat | tiap salinan harus dibetulkan sendiri |
+| Folder bersama di laptop | dibetulkan sekali | semua proyek ikut berubah, dan di laptop teman tidak ada |
+| Library yang sudah ada | tinggal pakai | belum tentu pas dengan kebutuhan kalian. **Tapi cari dulu di sini** |
+| Library sendiri dengan nomor versi | dibetulkan sekali, dan proyek lama tidak berubah diam-diam | harus rajin memberi nomor |
+
+Kodenya baru dipakai di satu proyek? **Biarkan saja dulu.** Begitu mau disalin ke proyek kedua, nah, itu waktunya jadi library.
+
+## Idenya: satu library, tiap proyek memilih versinya
+
+```mermaid
+flowchart TD
+  A["Library RelayAman di GitHub"] -->|tag| B["v1.0.0: nyala dan mati"]
+  A -->|tag| C["v1.1.0: mati sendiri kalau kelamaan"]
+  B --> D["Proyek lama tetap jalan"]
+  C --> E["Pompa teras"]
+  C --> F["Pompa kebun"]
+```
+
+Di dalam alatnya, cara kerjanya begini:
+
+```mermaid
+flowchart TD
+  A["nyala()"] --> B["Relay menyala, waktunya dicatat"]
+  B --> C["cek() dipanggil terus di loop()"]
+  C -->|belum lewat batas| C
+  C -->|sudah lewat batas| D["Relay dimatikan, cek() menjawab true"]
+```
+
+## Sudah dicoba di mana?
 
 | Papan | Sudah dicoba? |
 |---|---|
@@ -33,6 +82,15 @@ Sambil menonton videonya, ini bagian yang cocok:
 
 Di video, bab 3 memakai `v1.0.0`, lalu naik ke `v1.1.0` di bab 5. Contoh di bawah langsung memakai `v1.1.0`.
 
+## Yang disiapkan
+
+| Barang | Keterangan |
+|---|---|
+| Papan ESP32 dengan relay | atau modul relay terpisah. Untuk latihan, LED dengan resistor 220 ohm juga bisa |
+| VS Code dan ekstensi PlatformIO | library-nya diambil otomatis waktu kompilasi |
+| Git | belum ada? Ada cara tanpa Git di bawah |
+| Pompa atau lampu | **belum perlu.** Dengarkan dulu bunyi klik relay-nya |
+
 ## Cara memakai
 
 **1. Tambahkan alamatnya** di `platformio.ini` proyek kalian. Untuk cara ini, Git harus sudah terpasang di laptop.
@@ -43,6 +101,8 @@ lib_deps =
 ```
 
 Tidak ada yang perlu diunduh sendiri, termasuk file zip dan tar.gz di halaman rilis. Waktu kompilasi, PlatformIO mengambilnya dari alamat itu. Tulisan `#v1.1.0` adalah nomor versinya, jangan dihapus.
+
+**Kenapa versinya ditulis?** Tanpa nomor, yang diambil adalah isi terbaru. Bulan depan isinya bisa berubah, lalu proyek yang tadinya jalan mendadak gagal, padahal tidak kalian sentuh.
 
 Belum memasang Git? Pakai alamat zip-nya:
 
@@ -91,6 +151,8 @@ Pin 19 cuma contoh. Di ESP32-C3 dan S3, pin 19 dipakai USB. Cara memilih pin ada
 | `mati()` | matikan |
 | `batas(detik)` | paling lama menyala. `0` berarti tanpa batas |
 | `cek()` | panggil terus di `loop()`. Hasilnya `true` waktu relay baru saja dimatikan karena kelamaan |
+
+**Kenapa `cek()` harus dipanggil terus?** Library ini tidak memakai `delay`, supaya program kalian tetap bisa mengerjakan hal lain. Gantinya, dia perlu diberi kesempatan melihat jam.
 
 Dua hal yang perlu diingat:
 
@@ -219,6 +281,34 @@ Proyek yang nomornya belum diganti tetap memakai versi lama. Itu memang sengaja,
 
 Tag yang sudah dipakai jangan dipindah. Ada yang salah? Buat nomor baru.
 
+## Tantangan: tambahkan `sisa()`
+
+Pompanya menyala, tapi tinggal berapa detik lagi? Library ini belum bisa menjawab. Kalian yang menambahkan.
+
+1. **Mudah:** clone repo ini, lalu ubah batasnya dari 10 menjadi 5 detik di `examples/BatasWaktu`. Dengarkan bedanya.
+2. **Sedang:** tambahkan fungsi `sisa()` di `src/RelayAman.h`, yang menjawab sisa waktunya dalam detik. Coba sendiri dulu.
+3. **Pertanyaan bonus:** setelah ditambah, nomor versinya jadi berapa? `1.1.1`, `1.2.0`, atau `2.0.0`?
+
+<details>
+<summary>Lihat jawabannya</summary>
+
+Taruh di atas baris `private:`:
+
+```cpp
+  // Sisa waktu menyala, dalam detik. 0 kalau mati atau tanpa batas.
+  unsigned long sisa() {
+    unsigned long lama = millis() - sejak_;
+    if (!menyala_ || lama >= batas_) return 0;
+    return (batas_ - lama) / 1000;
+  }
+```
+
+Nomornya `1.2.0`, karena ada tambahan dan proyek lama tidak perlu diubah.
+
+</details>
+
+Punya ide fungsi lain? Tulis di [Issues](https://github.com/hendrieepis/RelayAman/issues).
+
 ## Kalau ada masalah
 
 | Yang muncul | Sebabnya | Yang dilakukan |
@@ -242,5 +332,7 @@ Tag yang sudah dipakai jangan dipindah. Ada yang salah? Buat nomor baru.
 - [`lib_deps` di PlatformIO](https://docs.platformio.org/en/latest/projectconf/sections/env/options/library/lib_deps.html)
 - [Isi `library.json`](https://docs.platformio.org/en/latest/manifests/library-json/index.html)
 - [Aturan nomor versi (SemVer), bahasa Indonesia](https://semver.org/lang/id/)
+
+Ini kode untuk video episode 16 di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE).
 
 Lisensi: [MIT](LICENSE). Boleh dipakai, diubah, dan dibagikan.
