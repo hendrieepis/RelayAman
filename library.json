@@ -1,7 +1,7 @@
 {
   "name": "RelayAman",
-  "version": "1.0.0",
-  "description": "Menyalakan dan mematikan relay",
+  "version": "1.1.0",
+  "description": "Relay yang mati sendiri kalau kelamaan menyala",
   "keywords": "relay, esp32",
   "repository": {
     "type": "git",
