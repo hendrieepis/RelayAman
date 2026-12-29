@@ -1,0 +1,13 @@
+{
+  "name": "RelayAman",
+  "version": "1.0.0",
+  "description": "Menyalakan dan mematikan relay",
+  "keywords": "relay, esp32",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hendrieepis/RelayAman.git"
+  },
+  "license": "MIT",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}
