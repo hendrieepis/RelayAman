@@ -12,6 +12,27 @@ Ini kode untuk video episode 16 di playlist [belajar-github](https://www.youtube
 
 > **Untuk pompa sungguhan, jangan mengandalkan library ini saja.** Program bisa macet dan relay bisa lengket. Pasang juga pengaman lain, misalnya pelampung.
 
+## Mulai dari mana? Pakai cara ATM
+
+Jangan buru-buru membuat library sendiri. Coba dulu yang ini, supaya tidak pusing di awal.
+
+1. **Amati:** buka [`src/RelayAman.h`](src/RelayAman.h) dan [`library.json`](library.json). Isinya pendek.
+2. **Tiru:** pasang di proyek kalian sampai jalan. Ikuti [Cara memakai](#cara-memakai).
+3. **Modifikasi:** ubah sedikit-sedikit jadi library kalian sendiri. Ikuti [Membuat library sendiri](#membuat-library-sendiri).
+
+Sambil menonton videonya, ini bagian yang cocok:
+
+| Bab di video | Bagian di sini |
+|---|---|
+| 2. Isi library | [Langkah 1](#langkah-1-buat-foldernya) dan [Langkah 3](#langkah-3-kirim-ke-github-dan-beri-versi) |
+| 3. Dipakai di proyek | [Cara memakai](#cara-memakai) |
+| 4. Kenapa versinya dikunci | [Kalau ada masalah](#kalau-ada-masalah) |
+| 5. Dibetulkan sekali | [Langkah 5](#langkah-5-ada-bug-atau-tambahan) |
+| 6. Arti nomor versi | [Langkah 5](#langkah-5-ada-bug-atau-tambahan) |
+| 7. Coba dulu, baru beri tag | [Langkah 2](#langkah-2-coba-dulu-di-laptop) |
+
+Di video, bab 3 memakai `v1.0.0`, lalu naik ke `v1.1.0` di bab 5. Contoh di bawah langsung memakai `v1.1.0`.
+
 ## Cara memakai
 
 **1. Tambahkan alamatnya** di `platformio.ini` proyek kalian. Untuk cara ini, Git harus sudah terpasang di laptop.
