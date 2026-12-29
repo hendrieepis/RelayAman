@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/RelayAman/pakai/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Cara memakai - RelayAman</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Cara memakai";
+        var mkdocs_page_input_path = "pakai.md";
+        var mkdocs_page_url = "/RelayAman/pakai/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> RelayAman
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mulai/">Mulai dari mana?</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Cara memakai</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#yang-disiapkan">Yang disiapkan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cara-memakai">Cara memakai</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#daftar-fungsi">Daftar fungsi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mencoba-contohnya-langsung">Mencoba contohnya langsung</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../membuat/">Membuat library sendiri</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Versi dan rujukan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">RelayAman</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Cara memakai</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="memakai-relayaman">Memakai RelayAman</h1>
+<h2 id="yang-disiapkan">Yang disiapkan</h2>
+<table>
+<thead>
+<tr>
+<th>Barang</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papan ESP32 dengan relay</td>
+<td>atau modul relay terpisah. Untuk latihan, LED dengan resistor 220 ohm juga bisa</td>
+</tr>
+<tr>
+<td>VS Code dan ekstensi PlatformIO</td>
+<td>library-nya diambil otomatis waktu kompilasi</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>belum ada? Ada cara tanpa Git di bawah</td>
+</tr>
+<tr>
+<td>Pompa atau lampu</td>
+<td><strong>belum perlu.</strong> Dengarkan dulu bunyi klik relay-nya</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cara-memakai">Cara memakai</h2>
+<p><strong>1. Tambahkan alamatnya</strong> di <code>platformio.ini</code> proyek kalian. Untuk cara ini, Git harus sudah terpasang di laptop.</p>
+<pre><code class="language-ini">lib_deps =
+  https://github.com/hendrieepis/RelayAman.git#v1.1.0
+</code></pre>
+<p>Tidak ada yang perlu diunduh sendiri, termasuk file zip dan tar.gz di halaman rilis. Waktu kompilasi, PlatformIO mengambilnya dari alamat itu. Tulisan <code>#v1.1.0</code> adalah nomor versinya, jangan dihapus.</p>
+<p><strong>Kenapa versinya ditulis?</strong> Tanpa nomor, yang diambil adalah isi terbaru. Bulan depan isinya bisa berubah, lalu proyek yang tadinya jalan mendadak gagal, padahal tidak kalian sentuh.</p>
+<p>Belum memasang Git? Pakai alamat zip-nya:</p>
+<pre><code class="language-ini">lib_deps =
+  https://github.com/hendrieepis/RelayAman/archive/refs/tags/v1.1.0.zip
+</code></pre>
+<p>Pilih salah satu saja, jangan dua-duanya.</p>
+<p><strong>2. Pakai di <code>src/main.cpp</code>:</strong></p>
+<pre><code class="language-cpp">#include &lt;Arduino.h&gt;
+#include &lt;RelayAman.h&gt;
+
+RelayAman pompa(19);  // ganti dengan pin relay kalian
+
+void setup() {
+  pompa.mulai();
+  pompa.batas(600);   // paling lama 600 detik, atau 10 menit
+  pompa.nyala();
+}
+
+void loop() {
+  pompa.cek();        // wajib, tanpa ini batasnya tidak bekerja
+}
+</code></pre>
+<p><strong>3. Kompilasi</strong> dengan <code>pio run</code>. Di hasilnya harus muncul:</p>
+<pre><code>RelayAman @ 1.1.0
+</code></pre>
+<p>Pin 19 cuma contoh. Di ESP32-C3 dan S3, pin 19 dipakai USB. Cara memilih pin ada di <a href="https://hendrieepis.github.io/satu-kode-banyak-esp32/langkah/#langkah-2-cocokkan-nomor-pin">satu-kode-banyak-esp32</a>.</p>
+<h2 id="daftar-fungsi">Daftar fungsi</h2>
+<table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RelayAman nama(pin)</code></td>
+<td>relay yang menyala waktu HIGH</td>
+</tr>
+<tr>
+<td><code>RelayAman nama(pin, LOW)</code></td>
+<td>relay yang menyala waktu LOW (aktif LOW)</td>
+</tr>
+<tr>
+<td><code>mulai()</code></td>
+<td>siapkan pinnya, relay mati. Panggil sekali di <code>setup()</code></td>
+</tr>
+<tr>
+<td><code>nyala()</code></td>
+<td>nyalakan</td>
+</tr>
+<tr>
+<td><code>mati()</code></td>
+<td>matikan</td>
+</tr>
+<tr>
+<td><code>batas(detik)</code></td>
+<td>paling lama menyala. <code>0</code> berarti tanpa batas</td>
+</tr>
+<tr>
+<td><code>cek()</code></td>
+<td>panggil terus di <code>loop()</code>. Hasilnya <code>true</code> waktu relay baru saja dimatikan karena kelamaan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kenapa <code>cek()</code> harus dipanggil terus?</strong> Library ini tidak memakai <code>delay</code>, supaya program kalian tetap bisa mengerjakan hal lain. Gantinya, dia perlu diberi kesempatan melihat jam.</p>
+<p>Dua hal yang perlu diingat:</p>
+<ul>
+<li><strong><code>cek()</code> cuma bekerja kalau <code>loop()</code> terus jalan.</strong> Batas 10 detik dengan <code>delay(15000)</code> di <code>loop()</code>? Relay baru mati setelah 15 detik.</li>
+<li><strong>Memanggil <code>nyala()</code> berulang tidak memperpanjang waktunya.</strong> Hitungannya dari pertama kali menyala.</li>
+</ul>
+<h2 id="mencoba-contohnya-langsung">Mencoba contohnya langsung</h2>
+<pre><code class="language-bash">git clone https://github.com/hendrieepis/RelayAman.git
+cd RelayAman
+pio run -e c6 -t upload
+pio device monitor
+</code></pre>
+<p>Papannya ESP32 biasa? Ganti <code>c6</code> menjadi <code>esp32</code>. Relay menyala, lalu mati sendiri 10 detik kemudian:</p>
+<pre><code>pompa nyala, lalu sengaja tidak dimatikan
+kelamaan, dimatikan
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../mulai/" class="btn btn-neutral float-left" title="Mulai dari mana?"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../membuat/" class="btn btn-neutral float-right" title="Membuat library sendiri">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/RelayAman" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../mulai/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../membuat/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
