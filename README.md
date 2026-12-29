@@ -14,14 +14,23 @@ Ini kode untuk video episode 16 di playlist [belajar-github](https://www.youtube
 
 ## Cara memakai
 
-**1. Tambahkan alamatnya** di `platformio.ini` proyek kalian. Git harus sudah terpasang di laptop.
+**1. Tambahkan alamatnya** di `platformio.ini` proyek kalian. Untuk cara ini, Git harus sudah terpasang di laptop.
 
 ```ini
 lib_deps =
   https://github.com/hendrieepis/RelayAman.git#v1.1.0
 ```
 
-Tidak ada yang perlu diunduh sendiri. Waktu kompilasi, PlatformIO mengambilnya dari alamat itu. Tulisan `#v1.1.0` adalah nomor versinya, jangan dihapus.
+Tidak ada yang perlu diunduh sendiri, termasuk file zip dan tar.gz di halaman rilis. Waktu kompilasi, PlatformIO mengambilnya dari alamat itu. Tulisan `#v1.1.0` adalah nomor versinya, jangan dihapus.
+
+Belum memasang Git? Pakai alamat zip-nya:
+
+```ini
+lib_deps =
+  https://github.com/hendrieepis/RelayAman/archive/refs/tags/v1.1.0.zip
+```
+
+Pilih salah satu saja, jangan dua-duanya.
 
 **2. Pakai di `src/main.cpp`:**
 
@@ -137,6 +146,32 @@ git push -u origin main v1.0.0
 
 Nomor di tag dan di `library.json` harus sama.
 
+#### Dari mana file zip dan tar.gz-nya?
+
+Buka repo kalian di GitHub, klik **Tags**, lalu klik `v1.0.0`. Di bagian **Assets** sudah ada dua file:
+
+- **Source code (zip)**
+- **Source code (tar.gz)**
+
+**Kalian tidak perlu membuatnya.** GitHub membuat keduanya sendiri begitu tag di-push. Isinya sama, yaitu semua file di repo pada versi itu. Yang berbeda cuma bungkusnya: zip biasa dipakai di Windows, tar.gz di Linux.
+
+Contohnya di repo ini: [halaman v1.1.0](https://github.com/hendrieepis/RelayAman/releases/tag/v1.1.0).
+
+| Pertanyaan | Jawaban |
+|---|---|
+| File-nya tidak muncul? | tag-nya belum di-push. Jalankan `git push origin v1.0.0` |
+| Perlu diunduh untuk memakai library? | tidak. PlatformIO mengambilnya sendiri dari `lib_deps` |
+| Perlu mengunggah zip buatan sendiri? | tidak |
+
+**Opsional: tambahkan catatan rilis.** Supaya orang tahu apa yang baru di versi itu:
+
+1. Di halaman repo, klik **Releases**, lalu **Draft a new release**.
+2. Di pilihan tag, pilih `v1.0.0` yang sudah ada.
+3. Isi judul dan catatannya, misalnya "Versi pertama: nyala dan mati".
+4. Klik **Publish release**.
+
+Tanpa langkah ini pun, library-nya sudah bisa dipasang orang lain.
+
 ### Langkah 4: pakai alamat GitHub-nya
 
 Ganti baris `symlink` tadi. Jangan sampai lupa, karena folder itu cuma ada di laptop kalian:
@@ -172,7 +207,7 @@ Tag yang sudah dipakai jangan dipindah. Ada yang salah? Buat nomor baru.
 | Di laptop sendiri jalan, di laptop teman gagal | nomor versinya tidak ditulis, atau masih memakai `symlink` | tulis alamat GitHub lengkap dengan nomornya |
 | Relay tidak mati sendiri | `cek()` belum dipanggil di `loop()`, atau `loop()` tertahan `delay` | panggil `cek()` terus, kurangi `delay` |
 | Relay menyala waktu harusnya mati | relay kalian aktif LOW | tulis `RelayAman pompa(19, LOW)` |
-| Git tidak ditemukan | Git belum terpasang | pasang dari [git-scm.com](https://git-scm.com/downloads) |
+| Git tidak ditemukan | Git belum terpasang | pasang dari [git-scm.com](https://git-scm.com/downloads), atau pakai alamat zip di [Cara memakai](#cara-memakai) |
 
 ## Riwayat versi
 
